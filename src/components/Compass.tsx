@@ -1,28 +1,42 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, LayoutChangeEvent, StyleSheet, Text, View } from 'react-native';
-import { EventMember, LIMIT } from '../types';
+import { Animated, LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
+import { EventMember } from '../types';
 import { Avatar } from './Avatar';
 
 const TOKEN = 40;
 const QUAD = { tl: '#ff7676', tr: '#41a8ff', bl: '#9aed97', br: '#ffe45c' };
+/** Smallest view: a 4x4 grid (2 cells per side of each axis). */
+const MIN_EXTENT = 2;
+
+const keyOf = (m: { x: number; y: number }) => `${m.x},${m.y}`;
+
+/**
+ * How many grid units to show on each side of the centre: zoomed in as far as possible,
+ * never below a 4x4 grid, and always one empty grid cell beyond the farthest member.
+ */
+export function extentFor(members: EventMember[]) {
+  const far = members.reduce((mx, m) => Math.max(mx, Math.abs(m.x), Math.abs(m.y)), 0);
+  return Math.max(MIN_EXTENT, far + 1);
+}
 
 /** Political-compass style chart: x = Weak → Tough, y = Dumb → Smrt. */
 export function Compass({ members }: { members: EventMember[] }) {
   const [size, setSize] = useState(0);
+  const [open, setOpen] = useState<string | null>(null);
   const onLayout = (e: LayoutChangeEvent) => {
     const { width, height } = e.nativeEvent.layout;
     setSize(Math.floor(Math.min(width, height)));
   };
 
-  // Members sharing a spot get fanned out a little so they all stay visible.
-  const seen: Record<string, number> = {};
-  const placed = members.map((m) => {
-    const key = `${m.x},${m.y}`;
-    const n = (seen[key] = (seen[key] ?? -1) + 1);
-    return { m, n };
-  });
+  const extent = extentFor(members);
+  const cell = size / (extent * 2);
+  const toPx = (x: number, y: number) => ({ x: (x + extent) * cell, y: (extent - y) * cell });
 
-  const cell = size / (LIMIT * 2);
+  // Members sharing a spot form a stack, shown as a number until it is tapped open.
+  const groups = new Map<string, EventMember[]>();
+  members.forEach((m) => groups.set(keyOf(m), [...(groups.get(keyOf(m)) ?? []), m]));
+  const openKey = open && (groups.get(open)?.length ?? 0) > 1 ? open : null;
+
   return (
     <View style={st.wrap} onLayout={onLayout}>
       {size > 0 && (
@@ -31,7 +45,7 @@ export function Compass({ members }: { members: EventMember[] }) {
             <View style={st.qrow}><View style={[st.q, { backgroundColor: QUAD.tl }]} /><View style={[st.q, { backgroundColor: QUAD.tr }]} /></View>
             <View style={st.qrow}><View style={[st.q, { backgroundColor: QUAD.bl }]} /><View style={[st.q, { backgroundColor: QUAD.br }]} /></View>
           </View>
-          {Array.from({ length: LIMIT * 2 - 1 }, (_, i) => (
+          {Array.from({ length: extent * 2 - 1 }, (_, i) => (
             <React.Fragment key={i}>
               <View style={[st.gridV, { left: (i + 1) * cell }]} />
               <View style={[st.gridH, { top: (i + 1) * cell }]} />
@@ -43,8 +57,42 @@ export function Compass({ members }: { members: EventMember[] }) {
           <Text style={[st.axisLabel, st.bottom]}>DUMB</Text>
           <Text style={[st.axisLabel, st.left]}>WEAK</Text>
           <Text style={[st.axisLabel, st.right]}>TOUGH</Text>
-          {placed.map(({ m, n }) => (
-            <Token key={m.id} member={m} size={size} offset={n * 9} />
+
+          {members.map((m) => {
+            const group = groups.get(keyOf(m))!;
+            const centre = toPx(m.x, m.y);
+            const stacked = group.length > 1;
+            const expanded = keyOf(m) === openKey;
+            let dx = 0;
+            let dy = 0;
+            if (expanded) {
+              // Polar array: evenly spaced round the point, starting at 12 o'clock.
+              const n = group.length;
+              const r = Math.max(TOKEN * 1.15, (n * TOKEN * 1.15) / (2 * Math.PI));
+              const a = -Math.PI / 2 + (2 * Math.PI * group.indexOf(m)) / n;
+              dx = r * Math.cos(a);
+              dy = r * Math.sin(a);
+            }
+            return (
+              <Token
+                key={m.id}
+                member={m}
+                x={centre.x + dx}
+                y={centre.y + dy}
+                visible={!stacked || expanded}
+                front={expanded}
+              />
+            );
+          })}
+
+          {[...groups.entries()].filter(([, g]) => g.length > 1).map(([k, g]) => (
+            <StackBadge
+              key={k}
+              count={g.length}
+              at={toPx(g[0].x, g[0].y)}
+              expanded={k === openKey}
+              onPress={() => setOpen(k === openKey ? null : k)}
+            />
           ))}
         </View>
       )}
@@ -52,25 +100,55 @@ export function Compass({ members }: { members: EventMember[] }) {
   );
 }
 
-function Token({ member, size, offset }: { member: EventMember; size: number; offset: number }) {
-  const toXY = () => ({
-    x: ((member.x + LIMIT) / (LIMIT * 2)) * size - TOKEN / 2 + offset,
-    y: ((LIMIT - member.y) / (LIMIT * 2)) * size - TOKEN / 2 + offset,
-  });
-  const pos = useRef(new Animated.ValueXY(toXY())).current;
+/** Springs a token or badge to a new spot (used when members move or the chart rescales). */
+function useSpring(x: number, y: number) {
+  const pos = useRef(new Animated.ValueXY({ x, y })).current;
   useEffect(() => {
-    Animated.spring(pos, { toValue: toXY(), useNativeDriver: true, friction: 6 }).start();
-  }, [member.x, member.y, size, offset]);
+    Animated.spring(pos, { toValue: { x, y }, useNativeDriver: true, friction: 7 }).start();
+  }, [x, y]);
+  return pos;
+}
+
+function Token({ member, x, y, visible, front }: {
+  member: EventMember; x: number; y: number; visible: boolean; front: boolean;
+}) {
+  const pos = useSpring(x - TOKEN / 2, y - TOKEN / 2);
+  const fade = useRef(new Animated.Value(visible ? 1 : 0)).current;
+  useEffect(() => {
+    Animated.timing(fade, { toValue: visible ? 1 : 0, duration: 180, useNativeDriver: true }).start();
+  }, [visible]);
   return (
-    <Animated.View style={[st.token, { transform: pos.getTranslateTransform() }]}>
+    <Animated.View
+      pointerEvents="none"
+      style={[st.token, { zIndex: front ? 20 : 1, opacity: fade, transform: [...pos.getTranslateTransform(), { scale: fade }] }]}
+    >
       <Avatar photo={member.photo} size={TOKEN} border="#fff" />
+    </Animated.View>
+  );
+}
+
+function StackBadge({ count, at, expanded, onPress }: {
+  count: number; at: { x: number; y: number }; expanded: boolean; onPress: () => void;
+}) {
+  const pos = useSpring(at.x - TOKEN / 2, at.y - TOKEN / 2);
+  return (
+    <Animated.View style={[st.token, { zIndex: expanded ? 21 : 10, transform: pos.getTranslateTransform() }]}>
+      <Pressable
+        onPress={onPress}
+        hitSlop={8}
+        accessibilityRole="button"
+        accessibilityLabel={`${count} members here. ${expanded ? 'Collapse' : 'Show them'}`}
+        style={[st.badge, expanded && st.badgeOpen]}
+      >
+        <Text style={[st.badgeText, expanded && { color: '#111' }]}>{count}</Text>
+      </Pressable>
     </Animated.View>
   );
 }
 
 const st = StyleSheet.create({
   wrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 8 },
-  quads: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
+  quads: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
   qrow: { flex: 1, flexDirection: 'row' },
   q: { flex: 1 },
   gridV: { position: 'absolute', top: 0, bottom: 0, width: StyleSheet.hairlineWidth, backgroundColor: 'rgba(0,0,0,0.25)' },
@@ -83,4 +161,7 @@ const st = StyleSheet.create({
   left: { left: 4, top: '50%', marginTop: 6 },
   right: { right: 4, top: '50%', marginTop: 6 },
   token: { position: 'absolute', left: 0, top: 0, shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 4 },
+  badge: { width: TOKEN, height: TOKEN, borderRadius: TOKEN / 2, backgroundColor: '#111', borderWidth: 2, borderColor: '#fff', alignItems: 'center', justifyContent: 'center' },
+  badgeOpen: { backgroundColor: '#fff', borderColor: '#111' },
+  badgeText: { color: '#fff', fontSize: 18, fontWeight: '900' },
 });
