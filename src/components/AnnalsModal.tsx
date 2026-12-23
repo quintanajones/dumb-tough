@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { watchAnnals } from '../data';
-import { AnnalEntry } from '../types';
-import { Sheet, colors, s } from './ui';
+import { AnnalEntry, EventMember } from '../types';
+import { ReplayModal } from './ReplayModal';
+import { Btn, Sheet, colors, s } from './ui';
 
 /** Date and time without seconds, in the phone's own format. */
 const when = (ms: number) => {
@@ -16,12 +17,20 @@ const points = (dx = 0, dy = 0) => {
   return [part(dx, 'Weak', 'Tough'), part(dy, 'Dumb', 'Smrt')].filter(Boolean).join(' · ');
 };
 
-export function AnnalsModal({ visible, eventId, onClose }: { visible: boolean; eventId: string; onClose: () => void }) {
+export function AnnalsModal({ visible, eventId, members, onClose }: {
+  visible: boolean; eventId: string; members: EventMember[]; onClose: () => void;
+}) {
   const [entries, setEntries] = useState<AnnalEntry[]>([]);
+  const [replaying, setReplaying] = useState(false);
   useEffect(() => (visible ? watchAnnals(eventId, setEntries) : undefined), [visible, eventId]);
 
   return (
-    <Sheet visible={visible} title="Event Annals" onClose={onClose}>
+    <Sheet
+      visible={visible}
+      title="Event Annals"
+      onClose={onClose}
+      footer={<Btn title="▶  Replay" onPress={() => setReplaying(true)} disabled={!entries.some((e) => e.kind === 'move')} />}
+    >
       <FlatList
         style={{ flexGrow: 0 }}
         data={entries}
@@ -38,6 +47,7 @@ export function AnnalsModal({ visible, eventId, onClose }: { visible: boolean; e
           </View>
         )}
       />
+      <ReplayModal visible={replaying} entries={entries} members={members} onClose={() => setReplaying(false)} />
     </Sheet>
   );
 }

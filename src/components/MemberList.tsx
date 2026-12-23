@@ -5,7 +5,7 @@ import { Avatar } from './Avatar';
 import { PencilIcon } from './icons';
 import { Btn, colors } from './ui';
 
-/** Vertical member list shared by New Event and Edit Members. */
+/** Vertical member list shared by New Event and Event Members. */
 export function MemberList({ members, checked, onToggle, onEdit, onRemove, onAdd }: {
   members: Member[];
   checked?: Set<string>;

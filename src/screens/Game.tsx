@@ -33,7 +33,7 @@ export function Game({ eventId, onOpenEvent, onLeave }: {
       <View style={st.menu}>
         <MenuItem label="New Event" onPress={() => setModal('new')} />
         <MenuItem label="Load Event" onPress={() => setModal('load')} />
-        <MenuItem label="Edit Members" onPress={() => setModal('members')} />
+        <MenuItem label="Event Members" onPress={() => setModal('members')} />
         <MenuItem label="Event Annals" onPress={() => setModal('annals')} />
       </View>
       <Text style={st.eventName} numberOfLines={1}>{event?.name ?? ''}</Text>
@@ -43,7 +43,7 @@ export function Game({ eventId, onOpenEvent, onLeave }: {
       <NewEventModal visible={modal === 'new'} onClose={() => setModal(null)} onCreated={open} />
       <LoadEventModal visible={modal === 'load'} onClose={() => setModal(null)} onLoad={open} currentEventId={eventId} onDeletedCurrent={() => setModal(null)} />
       <EditMembersModal visible={modal === 'members'} eventId={eventId} members={members} onClose={() => setModal(null)} />
-      <AnnalsModal visible={modal === 'annals'} eventId={eventId} onClose={() => setModal(null)} />
+      <AnnalsModal visible={modal === 'annals'} eventId={eventId} members={members} onClose={() => setModal(null)} />
       <AdjustModal eventId={eventId} member={adjustingLive} onClose={() => setAdjusting(null)} />
     </View>
   );

@@ -14,13 +14,14 @@ const keyOf = (m: { x: number; y: number }) => `${m.x},${m.y}`;
  * How many grid units to show on each side of the centre: zoomed in as far as possible,
  * never below a 4x4 grid, and always one empty grid cell beyond the farthest member.
  */
-export function extentFor(members: EventMember[]) {
-  const far = members.reduce((mx, m) => Math.max(mx, Math.abs(m.x), Math.abs(m.y)), 0);
+export function extentFor(points: { x: number; y: number }[]) {
+  const far = points.reduce((mx, m) => Math.max(mx, Math.abs(m.x), Math.abs(m.y)), 0);
   return Math.max(MIN_EXTENT, far + 1);
 }
 
 /** Political-compass style chart: x = Weak → Tough, y = Dumb → Smrt. */
-export function Compass({ members }: { members: EventMember[] }) {
+/** `extent` fixes the zoom (used by replays); otherwise it fits the members. */
+export function Compass({ members, extent: fixedExtent }: { members: EventMember[]; extent?: number }) {
   const [size, setSize] = useState(0);
   const [open, setOpen] = useState<string | null>(null);
   const onLayout = (e: LayoutChangeEvent) => {
@@ -28,7 +29,7 @@ export function Compass({ members }: { members: EventMember[] }) {
     setSize(Math.floor(Math.min(width, height)));
   };
 
-  const extent = extentFor(members);
+  const extent = fixedExtent ?? extentFor(members);
   const cell = size / (extent * 2);
   const toPx = (x: number, y: number) => ({ x: (x + extent) * cell, y: (extent - y) * cell });
 

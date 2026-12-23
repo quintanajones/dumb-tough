@@ -87,7 +87,7 @@ export async function moveMember(eventId: string, memberId: string, dx: number, 
   m.x = clamp(m.x + dx);
   m.y = clamp(m.y + dy);
   await updateDoc(doc(db, 'events', eventId), { members });
-  await addAnnal(eventId, { kind: 'move', memberName: m.name, dx, dy, x: m.x, y: m.y, description });
+  await addAnnal(eventId, { kind: 'move', memberId: m.id, memberName: m.name, dx, dy, x: m.x, y: m.y, description });
 }
 
 /** Add or update a member of an event (keeps their position when editing). */
@@ -101,13 +101,13 @@ export async function upsertEventMember(eventId: string, member: Member) {
     existing.photo = member.photo;
     await updateDoc(doc(db, 'events', eventId), { members });
     await addAnnal(eventId, {
-      kind: 'member', memberName: member.name,
+      kind: 'member', memberId: member.id, memberName: member.name,
       description: oldName !== member.name ? `Renamed from ${oldName}` : 'Member details edited',
     });
   } else {
     members.push({ ...member, x: 0, y: 0 });
     await updateDoc(doc(db, 'events', eventId), { members });
-    await addAnnal(eventId, { kind: 'member', memberName: member.name, description: 'Joined the event' });
+    await addAnnal(eventId, { kind: 'member', memberId: member.id, memberName: member.name, description: 'Joined the event' });
   }
 }
 
@@ -116,5 +116,5 @@ export async function removeEventMember(eventId: string, memberId: string) {
   const members = await readMembers(eventId);
   const gone = members.find((m) => m.id === memberId);
   await updateDoc(doc(db, 'events', eventId), { members: members.filter((m) => m.id !== memberId) });
-  if (gone) await addAnnal(eventId, { kind: 'member', memberName: gone.name, description: 'Removed from the event' });
+  if (gone) await addAnnal(eventId, { kind: 'member', memberId: gone.id, memberName: gone.name, description: 'Removed from the event' });
 }

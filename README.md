@@ -12,10 +12,10 @@ Every move lands in the **Event Annals**.
 
 - Splash screen: *"If You're Gonna Be Dumb, You Gotta Be Tough"*, then *-Roger Alan Wade*, then *-Josh Gable*
 - Home screen with **New Event** / **Load Event**
-- In-game menu: **New Event · Load Event · Edit Members · Event Annals**
+- In-game menu: **New Event · Load Event · Event Members · Event Annals**
 - New Event: name the event, tick who's involved, edit or add default members
 - Load Event: pick an event to load, or delete one (with an "Are you sure?" pop-up)
-- Edit Members: add, edit (name + photo) or remove members of the current event
+- Event Members: add, edit (name + photo) or remove members of the current event
 - Data lives in Firebase Firestore and syncs live between phones. Uploaded photos are shrunk to small
   thumbnails and stored in Firestore too, so the free Spark plan is enough (no Storage bucket needed).
 
@@ -58,5 +58,5 @@ After that, edit them in the app (New Event → Edit) or delete the `roster` col
 | `src/firebase.ts` | Firebase init + anonymous sign-in |
 | `src/data.ts` | All Firestore/Storage reads and writes |
 | `src/components/Compass.tsx` | The chart and animated member tokens |
-| `src/components/*Modal.tsx` | New Event, Load Event, Edit Members, member editor, move window, annals |
+| `src/components/*Modal.tsx` | New Event, Load Event, Event Members, member editor, move window, annals |
 | `src/types.ts` | Data types; `LIMIT` sets the chart range (default ±10) |

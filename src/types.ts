@@ -18,6 +18,8 @@ export type AnnalEntry = {
   id: string;
   createdAt: number;
   kind: 'move' | 'member';
+  /** Set on entries written since replays were added; older ones are matched by name. */
+  memberId?: string;
   memberName: string;
   dx?: number;
   dy?: number;

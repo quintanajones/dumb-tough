@@ -27,7 +27,7 @@ export function EditMembersModal({ visible, eventId, members, onClose }: {
   };
 
   return (
-    <Sheet visible={visible} title="Edit Members" onClose={onClose}>
+    <Sheet visible={visible} title="Event Members" onClose={onClose}>
       <MemberList
         members={members}
         onEdit={(m) => setEditing({ member: m })}
