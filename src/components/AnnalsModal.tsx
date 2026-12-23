@@ -4,7 +4,17 @@ import { watchAnnals } from '../data';
 import { AnnalEntry } from '../types';
 import { Sheet, colors, s } from './ui';
 
-const signed = (n = 0) => (n > 0 ? `+${n}` : `${n}`);
+/** Date and time without seconds, in the phone's own format. */
+const when = (ms: number) => {
+  const d = new Date(ms);
+  return `${d.toLocaleDateString()} ${d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+};
+
+/** Points added, worded like the move window: e.g. "+2 Tough · +1 Dumb". */
+const points = (dx = 0, dy = 0) => {
+  const part = (v: number, low: string, high: string) => (v === 0 ? null : `+${Math.abs(v)} ${v < 0 ? low : high}`);
+  return [part(dx, 'Weak', 'Tough'), part(dy, 'Dumb', 'Smrt')].filter(Boolean).join(' · ');
+};
 
 export function AnnalsModal({ visible, eventId, onClose }: { visible: boolean; eventId: string; onClose: () => void }) {
   const [entries, setEntries] = useState<AnnalEntry[]>([]);
@@ -19,14 +29,12 @@ export function AnnalsModal({ visible, eventId, onClose }: { visible: boolean; e
         ListEmptyComponent={<Text style={s.empty}>Nothing has happened yet.</Text>}
         renderItem={({ item: e }) => (
           <View style={st.row}>
-            <Text style={st.when}>{new Date(e.createdAt).toLocaleString()}</Text>
+            <Text style={st.when}>{when(e.createdAt)}</Text>
             <Text style={st.what}>
               <Text style={{ fontWeight: '800' }}>{e.memberName}</Text>
-              {e.kind === 'move'
-                ? `   Tough ${signed(e.dx)} · Smrt ${signed(e.dy)}  →  (${e.x}, ${e.y})`
-                : ''}
+              {e.description ? `: ${e.description}` : ''}
             </Text>
-            {!!e.description && <Text style={st.desc}>{e.description}</Text>}
+            {e.kind === 'move' && !!points(e.dx, e.dy) && <Text style={st.points}>{points(e.dx, e.dy)}</Text>}
           </View>
         )}
       />
@@ -38,5 +46,5 @@ const st = StyleSheet.create({
   row: { paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.line },
   when: { color: colors.dim, fontSize: 12 },
   what: { color: colors.text, fontSize: 15, marginTop: 2 },
-  desc: { color: colors.text, fontSize: 14, fontStyle: 'italic', marginTop: 4, opacity: 0.85 },
+  points: { color: colors.accent, fontSize: 14, fontWeight: '700', marginTop: 4 },
 });
