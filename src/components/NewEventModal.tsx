@@ -67,7 +67,6 @@ export function NewEventModal({ visible, onClose, onCreated }: {
     >
       <Text style={s.label}>Event name</Text>
       <TextInput style={[s.input, { marginBottom: 16 }]} value={name} onChangeText={setName} placeholder="e.g. Moab 2026" placeholderTextColor={colors.dim} />
-      <Text style={s.label}>Who's involved</Text>
       {roster ? (
         <MemberList
           members={roster}
