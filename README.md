@@ -25,7 +25,7 @@ Every move lands in the **Event Annals**.
    - Create a project and add a **Web app** (its config works for the Expo app).
    - **Authentication → Sign-in method:** enable **Anonymous**.
    - Create a **Firestore Database** and enable **Storage**.
-3. **Config:** `cp .env.example .env` and paste in the web app config values.
+3. **Config:** already set in `src/firebase.ts` (project `dumb-tough`). To use another project, `cp .env.example .env` and fill it in.
 4. **Rules:** deploy the included rules with the Firebase CLI:
    `npx firebase-tools login`, then `npx firebase-tools use --add`, then `npx firebase-tools deploy --only firestore:rules,storage`
 5. **Run:** `npx expo start`, then scan the QR code with **Expo Go** on your phone.
