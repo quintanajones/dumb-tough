@@ -5,7 +5,7 @@ A phone app (Expo / React Native + Firebase) that plots your crew on a political
 - **x axis:** Weak (left) → Tough (right)
 - **y axis:** Dumb (bottom) → Smrt (top)
 
-Tap a member's photo under the chart to move them one point on either axis and log what happened.
+Tap a member's photo under the chart to move them up to two points on either axis and log what happened.
 Every move lands in the **Event Annals**.
 
 ## Features
