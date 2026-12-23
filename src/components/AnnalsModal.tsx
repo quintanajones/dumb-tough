@@ -11,10 +11,10 @@ const when = (ms: number) => {
   return `${d.toLocaleDateString()} ${d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
 };
 
-/** Points added, worded like the move window: e.g. "+2 Tough · +1 Dumb". */
+/** Points added, worded like the move window: e.g. "+2 Tough  +1 Dumb". */
 const points = (dx = 0, dy = 0) => {
   const part = (v: number, low: string, high: string) => (v === 0 ? null : `+${Math.abs(v)} ${v < 0 ? low : high}`);
-  return [part(dx, 'Weak', 'Tough'), part(dy, 'Dumb', 'Smrt')].filter(Boolean).join(' · ');
+  return [part(dx, 'Weak', 'Tough'), part(dy, 'Dumb', 'Smrt')].filter(Boolean).join('  ');
 };
 
 export function AnnalsModal({ visible, eventId, members, onClose }: {
@@ -33,7 +33,7 @@ export function AnnalsModal({ visible, eventId, members, onClose }: {
     >
       <FlatList
         style={{ flexGrow: 0 }}
-        data={entries}
+        data={[...entries].sort((a, b) => a.createdAt - b.createdAt)}
         keyExtractor={(e) => e.id}
         ListEmptyComponent={<Text style={s.empty}>Nothing has happened yet.</Text>}
         renderItem={({ item: e }) => (
