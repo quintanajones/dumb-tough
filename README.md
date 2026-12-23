@@ -1,0 +1,50 @@
+# Dumb & Tough
+
+A phone app (Expo / React Native + Firebase) that plots your crew on a political-compass-style chart:
+
+- **x axis:** Weak (left) → Strong (right)
+- **y axis:** Dumb (bottom) → Smrt (top)
+
+Tap a member's photo under the chart to move them one point on either axis and log what happened.
+Every move lands in the **Event Annals**.
+
+## Features
+
+- Splash screen: *"If You're Gonna Be Dumb, You Gotta Be Tough"*, then *-Roger Alan Wade*, then *-Josh Gable*
+- Home screen with **New Event** / **Load Event**
+- In-game menu: **New Event · Load Event · Edit Members · Event Annals**
+- New Event: name the event, tick who's involved, edit or add default members
+- Load Event: pick an event to load, or delete one (with an "Are you sure?" pop-up)
+- Edit Members: add, edit (name + photo) or remove members of the current event
+- Data lives in Firebase (Firestore for events/annals, Storage for uploaded photos) and syncs live between phones
+
+## Setup
+
+1. **Install:** `npm install`
+2. **Firebase project.** In the [Firebase console](https://console.firebase.google.com):
+   - Create a project and add a **Web app** (its config works for the Expo app).
+   - **Authentication → Sign-in method:** enable **Anonymous**.
+   - Create a **Firestore Database** and enable **Storage**.
+3. **Config:** `cp .env.example .env` and paste in the web app config values.
+4. **Rules:** deploy the included rules with the Firebase CLI:
+   `npx firebase-tools login`, then `npx firebase-tools use --add`, then `npx firebase-tools deploy --only firestore:rules,storage`
+5. **Run:** `npx expo start`, then scan the QR code with **Expo Go** on your phone.
+
+To build an installable app, use EAS Build: `npx eas-cli@latest build -p android` (or `-p ios`).
+
+## Default members
+
+The seven default members' photos are in `assets/members/1.jpg` … `7.jpg`. Their names are in
+`src/defaultMembers.ts`. The first time the app runs, it copies them into Firestore (`roster` collection).
+After that, edit them in the app (New Event → Edit) or delete the `roster` collection to re-seed.
+
+## Code map
+
+| Path | What |
+|---|---|
+| `App.tsx` | Splash → Home → Game flow |
+| `src/firebase.ts` | Firebase init + anonymous sign-in |
+| `src/data.ts` | All Firestore/Storage reads and writes |
+| `src/components/Compass.tsx` | The chart and animated member tokens |
+| `src/components/*Modal.tsx` | New Event, Load Event, Edit Members, member editor, move window, annals |
+| `src/types.ts` | Data types; `LIMIT` sets the chart range (default ±10) |

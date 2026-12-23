@@ -1,20 +1,32 @@
+import React, { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { Splash } from './src/screens/Splash';
+import { Home } from './src/screens/Home';
+import { Game } from './src/screens/Game';
+
+type Screen = { name: 'splash' } | { name: 'home' } | { name: 'game'; eventId: string };
 
 export default function App() {
+  const [screen, setScreen] = useState<Screen>({ name: 'splash' });
+  const openEvent = (eventId: string) => setScreen({ name: 'game', eventId });
+
+  if (screen.name === 'splash') {
+    return (<><StatusBar style="light" hidden /><Splash onDone={() => setScreen({ name: 'home' })} /></>);
+  }
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+    <SafeAreaView style={st.safe}>
+      <StatusBar style="light" />
+      {screen.name === 'home'
+        ? <Home onOpenEvent={openEvent} />
+        : <Game key={screen.eventId} eventId={screen.eventId} onOpenEvent={openEvent} onLeave={() => setScreen({ name: 'home' })} />}
+    </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+const st = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: '#14161a' },
 });
