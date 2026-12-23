@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Dumb & Tough",
+    "name": "Dumb-Tough",
     "slug": "dumb-tough",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -23,8 +23,8 @@
     "web": {
       "favicon": "./assets/favicon.png",
       "output": "single",
-      "name": "Dumb & Tough",
-      "shortName": "Dumb & Tough",
+      "name": "Dumb-Tough",
+      "shortName": "Dumb-Tough",
       "backgroundColor": "#000000",
       "themeColor": "#14161a"
     },

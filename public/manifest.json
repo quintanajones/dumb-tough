@@ -1,6 +1,6 @@
 {
-  "name": "Dumb & Tough",
-  "short_name": "Dumb & Tough",
+  "name": "Dumb-Tough",
+  "short_name": "Dumb-Tough",
   "start_url": "/dumb-tough/",
   "scope": "/dumb-tough/",
   "display": "standalone",

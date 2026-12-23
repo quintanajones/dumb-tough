@@ -4,7 +4,7 @@ import { EventMember, LIMIT } from '../types';
 import { Avatar } from './Avatar';
 
 const TOKEN = 40;
-const QUAD = { tl: '#ff7676', tr: '#41a8ff', bl: '#9aed97', br: '#c09aeb' };
+const QUAD = { tl: '#ff7676', tr: '#41a8ff', bl: '#9aed97', br: '#ffe45c' };
 
 /** Political-compass style chart: x = Weak → Strong, y = Dumb → Smrt. */
 export function Compass({ members }: { members: EventMember[] }) {

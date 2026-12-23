@@ -8,7 +8,7 @@ export function Home({ onOpenEvent }: { onOpenEvent: (id: string) => void }) {
   const [modal, setModal] = useState<'new' | 'load' | null>(null);
   return (
     <View style={st.wrap}>
-      <Text style={st.title}>Dumb{'\n'}&amp; Tough</Text>
+      <Text style={st.title}>Dumb-Tough</Text>
       <Text style={st.sub}>Weak ↔ Strong · Dumb ↔ Smrt</Text>
       <View style={{ gap: 14, width: '100%', maxWidth: 320 }}>
         <Btn title="New Event" onPress={() => setModal('new')} />
@@ -22,6 +22,6 @@ export function Home({ onOpenEvent }: { onOpenEvent: (id: string) => void }) {
 
 const st = StyleSheet.create({
   wrap: { flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  title: { color: colors.text, fontSize: 48, fontWeight: '900', textAlign: 'center', lineHeight: 52 },
+  title: { color: colors.text, fontSize: 38, fontWeight: '900', textAlign: 'center' },
   sub: { color: colors.dim, fontSize: 15, marginTop: 10, marginBottom: 40 },
 });

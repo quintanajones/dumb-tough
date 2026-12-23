@@ -1,4 +1,4 @@
-# Dumb & Tough
+# Dumb-Tough
 
 A phone app (Expo / React Native + Firebase) that plots your crew on a political-compass-style chart:
 
