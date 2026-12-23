@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <title>Dumb-Tough</title>
     <link rel="manifest" href="/dumb-tough/manifest.json" />
     <link rel="apple-touch-icon" href="/dumb-tough/apple-touch-icon.png" />
@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="apple-mobile-web-app-title" content="Dumb-Tough" />
     <style id="expo-reset">
-      html, body { height: 100%; background: #000; }
+      html, body { height: 100%; background: #000; touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; }
       body { overflow: hidden; overscroll-behavior: none; }
       #root { display: flex; height: 100%; flex: 1; }
     </style>
@@ -19,5 +19,14 @@
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
+    <script>
+      // Block pinch zoom; iOS Safari ignores user-scalable=no. Double-tap zoom is off via touch-action.
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (t) {
+        document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false });
+      });
+      document.addEventListener('touchmove', function (e) {
+        if (e.touches.length > 1) e.preventDefault();
+      }, { passive: false });
+    </script>
   </body>
 </html>
