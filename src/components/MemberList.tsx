@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { byName } from '../format';
 import { Member } from '../types';
 import { Avatar } from './Avatar';
 import { PencilIcon } from './icons';
@@ -17,7 +18,7 @@ export function MemberList({ members, checked, onToggle, onEdit, onRemove, onAdd
   return (
     <View style={{ flexShrink: 1 }}>
       <ScrollView style={{ flexGrow: 0 }}>
-        {members.map((m) => {
+        {byName(members).map((m) => {
           const on = checked?.has(m.id);
           return (
             <View key={m.id} style={st.row}>

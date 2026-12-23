@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
+import { byName } from '../format';
 import { EventMember } from '../types';
 import { Avatar } from './Avatar';
 import { colors } from './ui';
@@ -8,7 +9,7 @@ import { colors } from './ui';
 export function MemberBar({ members, onPick }: { members: EventMember[]; onPick: (m: EventMember) => void }) {
   return (
     <ScrollView horizontal style={st.bar} contentContainerStyle={st.content} showsHorizontalScrollIndicator={false}>
-      {members.map((m) => (
+      {byName(members).map((m) => (
         <Pressable key={m.id} onPress={() => onPick(m)} style={({ pressed }) => [st.item, pressed && { opacity: 0.6 }]}>
           <Avatar photo={m.photo} size={56} border={colors.accent} />
           <Text style={st.name} numberOfLines={2}>{m.name}</Text>

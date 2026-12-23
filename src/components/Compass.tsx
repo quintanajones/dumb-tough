@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
+import { byName } from '../format';
 import { EventMember } from '../types';
 import { Avatar } from './Avatar';
 
@@ -21,7 +22,9 @@ export function extentFor(points: { x: number; y: number }[]) {
 
 /** Political-compass style chart: x = Weak → Tough, y = Dumb → Smrt. */
 /** `extent` fixes the zoom (used by replays); otherwise it fits the members. */
-export function Compass({ members, extent: fixedExtent }: { members: EventMember[]; extent?: number }) {
+export function Compass({ members: unsorted, extent: fixedExtent }: { members: EventMember[]; extent?: number }) {
+  // Alphabetical, so opened stacks go round clockwise from 12 o'clock in name order.
+  const members = byName(unsorted);
   const [size, setSize] = useState(0);
   const [open, setOpen] = useState<string | null>(null);
   const onLayout = (e: LayoutChangeEvent) => {

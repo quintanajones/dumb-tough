@@ -12,3 +12,8 @@ export function formatDateTime(ms: number) {
   const h = d.getHours();
   return `${formatDate(ms)} ${h % 12 || 12}:${pad(d.getMinutes())} ${h < 12 ? 'AM' : 'PM'}`;
 }
+
+/** Members in alphabetical order by name (case-insensitive, numbers in natural order). */
+export function byName<T extends { name: string }>(list: T[]): T[] {
+  return [...list].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base', numeric: true }));
+}
