@@ -44,8 +44,8 @@ export function AdjustModal({ eventId, member, onClose }: {
             <Avatar photo={member.photo} size={64} border={colors.accent} />
             <Text style={st.pos}>Now at {member.x}, {member.y}</Text>
           </View>
-          <Text style={s.label}>Weak ↔ Strong (x)</Text>
-          <Choice value={dx} onChange={setDx} labels={['−1 Weaker', '0', '+1 Stronger']} />
+          <Text style={s.label}>Weak ↔ Tough (x)</Text>
+          <Choice value={dx} onChange={setDx} labels={['−1 Weaker', '0', '+1 Tougher']} />
           <Text style={[s.label, { marginTop: 14 }]}>Dumb ↔ Smrt (y)</Text>
           <Choice value={dy} onChange={setDy} labels={['−1 Dumber', '0', '+1 Smrter']} />
           <Text style={[s.label, { marginTop: 14 }]}>What happened?</Text>

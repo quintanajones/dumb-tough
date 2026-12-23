@@ -6,7 +6,7 @@ import { Avatar } from './Avatar';
 const TOKEN = 40;
 const QUAD = { tl: '#ff7676', tr: '#41a8ff', bl: '#9aed97', br: '#ffe45c' };
 
-/** Political-compass style chart: x = Weak → Strong, y = Dumb → Smrt. */
+/** Political-compass style chart: x = Weak → Tough, y = Dumb → Smrt. */
 export function Compass({ members }: { members: EventMember[] }) {
   const [size, setSize] = useState(0);
   const onLayout = (e: LayoutChangeEvent) => {
@@ -42,7 +42,7 @@ export function Compass({ members }: { members: EventMember[] }) {
           <Text style={[st.axisLabel, st.top]}>SMRT</Text>
           <Text style={[st.axisLabel, st.bottom]}>DUMB</Text>
           <Text style={[st.axisLabel, st.left]}>WEAK</Text>
-          <Text style={[st.axisLabel, st.right]}>STRONG</Text>
+          <Text style={[st.axisLabel, st.right]}>TOUGH</Text>
           {placed.map(({ m, n }) => (
             <Token key={m.id} member={m} size={size} offset={n * 9} />
           ))}

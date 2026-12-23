@@ -23,7 +23,7 @@ export function AnnalsModal({ visible, eventId, onClose }: { visible: boolean; e
             <Text style={st.what}>
               <Text style={{ fontWeight: '800' }}>{e.memberName}</Text>
               {e.kind === 'move'
-                ? `   Strong ${signed(e.dx)} · Smrt ${signed(e.dy)}  →  (${e.x}, ${e.y})`
+                ? `   Tough ${signed(e.dx)} · Smrt ${signed(e.dy)}  →  (${e.x}, ${e.y})`
                 : ''}
             </Text>
             {!!e.description && <Text style={st.desc}>{e.description}</Text>}
