@@ -31,11 +31,6 @@ export async function saveRosterMember(m: Member, order: number) {
   await setDoc(doc(db, 'roster', m.id), { ...m, order });
 }
 
-export async function deleteRosterMember(id: string) {
-  await ensureSignedIn();
-  await deleteDoc(doc(db, 'roster', id));
-}
-
 // ---------- Events ----------
 
 export async function createEvent(name: string, members: Member[]): Promise<string> {

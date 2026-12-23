@@ -22,14 +22,16 @@ type BtnProps = {
   busy?: boolean;
   style?: ViewStyle;
   small?: boolean;
+  label?: string;
 };
 
-export function Btn({ title, onPress, kind = 'primary', disabled, busy, style, small }: BtnProps) {
+export function Btn({ title, onPress, kind = 'primary', disabled, busy, style, small, label }: BtnProps) {
   const bg = kind === 'primary' ? colors.accent : kind === 'danger' ? colors.danger : colors.line;
   const fg = kind === 'primary' ? '#111' : colors.text;
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label}
       onPress={onPress}
       disabled={disabled || busy}
       style={({ pressed }) => [

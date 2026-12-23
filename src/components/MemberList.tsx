@@ -29,8 +29,8 @@ export function MemberList({ members, checked, onToggle, onEdit, onRemove, onAdd
                 <Avatar photo={m.photo} size={40} />
                 <Text style={st.name} numberOfLines={2}>{m.name}</Text>
               </Pressable>
-              <Btn title="Edit" kind="plain" small onPress={() => onEdit(m)} />
-              {onRemove && <Btn title="Remove" kind="danger" small onPress={() => onRemove(m)} />}
+              <Btn title="📝" label={`Edit ${m.name}`} kind="plain" small onPress={() => onEdit(m)} />
+              {onRemove && <Btn title="✕" label={`Remove ${m.name}`} kind="danger" small onPress={() => onRemove(m)} />}
             </View>
           );
         })}
