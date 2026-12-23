@@ -15,7 +15,7 @@ export function MemberBar({ members, onPick }: { members: EventMember[]; onPick:
           <Text style={st.name} numberOfLines={2}>{m.name}</Text>
         </Pressable>
       ))}
-      {members.length === 0 && <Text style={st.name}>No members — use Event Members.</Text>}
+      {members.length === 0 && <Text style={st.name}>No members — use Members.</Text>}
     </ScrollView>
   );
 }

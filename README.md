@@ -12,7 +12,7 @@ Every move lands in the **Event Annals**.
 
 - Splash screen: *"If You're Gonna Be Dumb, You Gotta Be Tough"*, then *-Roger Alan Wade*, then *-Josh Gable*
 - Home screen with **New Event** / **Load Event**
-- In-game menu: **New Event · Load Event · Event Members · Event Annals**
+- In-game menu: **New Event · Load Event · Members · Event Annals**
 - New Event: name the event, tick who's involved, edit or add default members
 - Load Event: pick an event to load, or delete one (with an "Are you sure?" pop-up)
 - Event Members: add, edit (name + photo) or remove members of the current event

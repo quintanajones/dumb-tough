@@ -33,7 +33,7 @@ export function Game({ eventId, onOpenEvent, onLeave }: {
       <View style={st.menu}>
         <MenuItem label="New Event" onPress={() => setModal('new')} />
         <MenuItem label="Load Event" onPress={() => setModal('load')} />
-        <MenuItem label="Event Members" onPress={() => setModal('members')} />
+        <MenuItem label="Members" onPress={() => setModal('members')} />
         <MenuItem label="Event Annals" onPress={() => setModal('annals')} />
       </View>
       <Text style={st.eventName} numberOfLines={1}>{event?.name ?? ''}</Text>
