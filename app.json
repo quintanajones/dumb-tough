@@ -21,7 +21,12 @@
       "package": "com.dumbtough.app"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "name": "Dumb & Tough",
+      "shortName": "Dumb & Tough",
+      "backgroundColor": "#000000",
+      "themeColor": "#14161a"
     },
     "backgroundColor": "#000000",
     "plugins": [
@@ -31,6 +36,9 @@
           "photosPermission": "Pick a photo for a member."
         }
       ]
-    ]
+    ],
+    "experiments": {
+      "baseUrl": "/dumb-tough"
+    }
   }
 }

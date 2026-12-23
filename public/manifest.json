@@ -1,0 +1,14 @@
+{
+  "name": "Dumb & Tough",
+  "short_name": "Dumb & Tough",
+  "start_url": "/dumb-tough/",
+  "scope": "/dumb-tough/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#14161a",
+  "icons": [
+    { "src": "/dumb-tough/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/dumb-tough/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -19,7 +19,17 @@ Every move lands in the **Event Annals**.
 - Data lives in Firebase Firestore and syncs live between phones. Uploaded photos are shrunk to small
   thumbnails and stored in Firestore too, so the free Spark plan is enough (no Storage bucket needed).
 
-## Setup
+## Install on your phone (no app store)
+
+Open **https://quintanajones.github.io/dumb-tough/** on your phone, then:
+
+- **iPhone (Safari):** Share button → **Add to Home Screen**
+- **Android (Chrome):** ⋮ menu → **Add to Home screen** / **Install app**
+
+It opens full-screen from the home-screen icon like a normal app. Every push to `main`
+rebuilds and republishes it via `.github/workflows/deploy-web.yml`.
+
+## Setup (for development)
 
 1. **Install:** `npm install`
 2. **Firebase project.** In the [Firebase console](https://console.firebase.google.com):
