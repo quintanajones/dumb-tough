@@ -23,9 +23,11 @@ type BtnProps = {
   style?: ViewStyle;
   small?: boolean;
   label?: string;
+  /** Shown instead of the title text, e.g. an icon. */
+  icon?: React.ReactNode;
 };
 
-export function Btn({ title, onPress, kind = 'primary', disabled, busy, style, small, label }: BtnProps) {
+export function Btn({ title, onPress, kind = 'primary', disabled, busy, style, small, label, icon }: BtnProps) {
   const bg = kind === 'primary' ? colors.accent : kind === 'danger' ? colors.danger : colors.line;
   const fg = kind === 'primary' ? '#111' : colors.text;
   return (
@@ -38,7 +40,7 @@ export function Btn({ title, onPress, kind = 'primary', disabled, busy, style, s
         s.btn, small && s.btnSmall, { backgroundColor: bg, opacity: disabled ? 0.4 : pressed ? 0.75 : 1 }, style,
       ]}
     >
-      {busy ? <ActivityIndicator color={fg} /> : (
+      {busy ? <ActivityIndicator color={fg} /> : icon ?? (
         <Text style={[s.btnText, small && s.btnTextSmall, { color: fg }]}>{title}</Text>
       )}
     </Pressable>

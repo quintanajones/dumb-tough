@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Member } from '../types';
 import { Avatar } from './Avatar';
+import { PencilIcon } from './icons';
 import { Btn, colors } from './ui';
 
 /** Vertical member list shared by New Event and Edit Members. */
@@ -29,7 +30,7 @@ export function MemberList({ members, checked, onToggle, onEdit, onRemove, onAdd
                 <Avatar photo={m.photo} size={40} />
                 <Text style={st.name} numberOfLines={2}>{m.name}</Text>
               </Pressable>
-              <Btn title="📝" label={`Edit ${m.name}`} kind="plain" small onPress={() => onEdit(m)} />
+              <Btn title="Edit" icon={<PencilIcon />} label={`Edit ${m.name}`} kind="plain" small onPress={() => onEdit(m)} />
               {onRemove && <Btn title="✕" label={`Remove ${m.name}`} kind="danger" small onPress={() => onRemove(m)} />}
             </View>
           );
