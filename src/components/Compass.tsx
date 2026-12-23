@@ -161,7 +161,7 @@ const st = StyleSheet.create({
   bottom: { bottom: 4, left: 0, right: 0, textAlign: 'center', marginHorizontal: '40%' },
   left: { left: 4, top: '50%', marginTop: 6 },
   right: { right: 4, top: '50%', marginTop: 6 },
-  token: { position: 'absolute', left: 0, top: 0, shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 4 },
+  token: { position: 'absolute', left: 0, top: 0, width: TOKEN, height: TOKEN, borderRadius: TOKEN / 2, shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 4 },
   badge: { width: TOKEN, height: TOKEN, borderRadius: TOKEN / 2, backgroundColor: '#111', borderWidth: 2, borderColor: '#fff', alignItems: 'center', justifyContent: 'center' },
   badgeOpen: { backgroundColor: '#fff', borderColor: '#111' },
   badgeText: { color: '#fff', fontSize: 18, fontWeight: '900' },
