@@ -14,13 +14,13 @@ export const DEFAULT_PHOTOS: Record<string, ImageSourcePropType> = {
 
 // Names of the default members. Change them here (or in the app via Edit).
 export const DEFAULT_MEMBERS: Member[] = [
-  { id: 'default-1', name: 'Member 1', photo: 'default:1' },
-  { id: 'default-2', name: 'Member 2', photo: 'default:2' },
-  { id: 'default-3', name: 'Member 3', photo: 'default:3' },
-  { id: 'default-4', name: 'Member 4', photo: 'default:4' },
-  { id: 'default-5', name: 'Member 5', photo: 'default:5' },
-  { id: 'default-6', name: 'Member 6', photo: 'default:6' },
-  { id: 'default-7', name: 'Member 7', photo: 'default:7' },
+  { id: 'default-1', name: 'Josh of the Jungle', photo: 'default:1' },
+  { id: 'default-2', name: 'Magic Bruce', photo: 'default:2' },
+  { id: 'default-3', name: 'Mr. 60%', photo: 'default:3' },
+  { id: 'default-4', name: 'Big C', photo: 'default:4' },
+  { id: 'default-5', name: 'Hoagie Steve', photo: 'default:5' },
+  { id: 'default-6', name: 'Jess the Mess', photo: 'default:6' },
+  { id: 'default-7', name: 'Wet C', photo: 'default:7' },
 ];
 
 export function photoSource(photo: string): ImageSourcePropType {
