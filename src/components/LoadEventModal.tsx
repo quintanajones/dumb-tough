@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { deleteEvent, listEvents } from '../data';
+import { formatDate } from '../format';
 import { GameEvent } from '../types';
 import { Btn, Confirm, Sheet, colors, s } from './ui';
 
@@ -55,7 +56,7 @@ export function LoadEventModal({ visible, onClose, onLoad, currentEventId, onDel
             <View key={e.id} style={[st.row, selected === e.id && st.rowOn]}>
               <Pressable style={{ flex: 1 }} onPress={() => setSelected(e.id)}>
                 <Text style={st.name}>{e.name}</Text>
-                <Text style={st.meta}>{new Date(e.createdAt).toLocaleDateString()} · {e.members?.length ?? 0} members</Text>
+                <Text style={st.meta}>{formatDate(e.createdAt)} · {e.members?.length ?? 0} members</Text>
               </Pressable>
               <Btn title="Delete" kind="danger" small onPress={() => setDeleting(e)} />
             </View>

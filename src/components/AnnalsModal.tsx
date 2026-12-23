@@ -1,15 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { watchAnnals } from '../data';
+import { formatDateTime } from '../format';
 import { AnnalEntry, EventMember } from '../types';
 import { ReplayModal } from './ReplayModal';
 import { Btn, Sheet, colors, s } from './ui';
-
-/** Date and time without seconds, in the phone's own format. */
-const when = (ms: number) => {
-  const d = new Date(ms);
-  return `${d.toLocaleDateString()} ${d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
-};
 
 /** Points added, worded like the move window: e.g. "+2 Tough  +1 Dumb". */
 const points = (dx = 0, dy = 0) => {
@@ -38,7 +33,7 @@ export function AnnalsModal({ visible, eventId, members, onClose }: {
         ListEmptyComponent={<Text style={s.empty}>Nothing has happened yet.</Text>}
         renderItem={({ item: e }) => (
           <View style={st.row}>
-            <Text style={st.when}>{when(e.createdAt)}</Text>
+            <Text style={st.when}>{formatDateTime(e.createdAt)}</Text>
             <Text style={st.what}>
               <Text style={{ fontWeight: '800' }}>{e.memberName}</Text>
               {e.description ? `: ${e.description}` : ''}

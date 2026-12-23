@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { formatDateTime } from '../format';
 import { AnnalEntry, EventMember } from '../types';
 import { Compass, extentFor } from './Compass';
 import { Btn, colors } from './ui';
@@ -46,11 +47,6 @@ function buildTimeline(entries: AnnalEntry[], members: EventMember[]) {
   const extent = extentFor(frames.flatMap((f) => Object.values(f.positions)));
   return { frames, start, extent };
 }
-
-const stamp = (ms: number) => {
-  const d = new Date(ms);
-  return `${d.toLocaleDateString()} ${d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
-};
 
 export function ReplayModal({ visible, entries, members, onClose }: {
   visible: boolean; entries: AnnalEntry[]; members: EventMember[]; onClose: () => void;
@@ -116,7 +112,7 @@ export function ReplayModal({ visible, entries, members, onClose }: {
         )}
         <View style={st.footer}>
           <View style={st.track}><View style={[st.bar, { width: `${(elapsed / total) * 100}%` }]} /></View>
-          <Text style={st.clock}>{frames.length ? stamp(clock) : ''}</Text>
+          <Text style={st.clock}>{frames.length ? formatDateTime(clock) : ''}</Text>
           {done && frames.length > 0 && <Btn title="Play again" kind="plain" small onPress={() => setRun((r) => r + 1)} />}
         </View>
       </SafeAreaView>
