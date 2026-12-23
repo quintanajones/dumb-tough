@@ -12,8 +12,8 @@ const points = (dx = 0, dy = 0) => {
   return [part(dx, 'Weak', 'Tough'), part(dy, 'Dumb', 'Smrt')].filter(Boolean).join('  ');
 };
 
-export function AnnalsModal({ visible, eventId, members, onClose }: {
-  visible: boolean; eventId: string; members: EventMember[]; onClose: () => void;
+export function AnnalsModal({ visible, eventId, eventName, members, onClose }: {
+  visible: boolean; eventId: string; eventName: string; members: EventMember[]; onClose: () => void;
 }) {
   const [entries, setEntries] = useState<AnnalEntry[]>([]);
   const [replaying, setReplaying] = useState(false);
@@ -22,7 +22,7 @@ export function AnnalsModal({ visible, eventId, members, onClose }: {
   return (
     <Sheet
       visible={visible}
-      title="Event Annals"
+      title={`${eventName || 'Event'} Annals`}
       onClose={onClose}
       footer={<Btn title="▶  Replay" onPress={() => setReplaying(true)} disabled={!entries.some((e) => e.kind === 'move')} />}
     >

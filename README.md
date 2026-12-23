@@ -6,16 +6,16 @@ A phone app (Expo / React Native + Firebase) that plots your crew on a political
 - **y axis:** Dumb (bottom) → Smrt (top)
 
 Tap a member's photo under the chart to move them up to two points on either axis and log what happened.
-Every move lands in the **Event Annals**.
+Every move lands in the **Annals**.
 
 ## Features
 
 - Splash screen: *"If You're Gonna Be Dumb, You Gotta Be Tough"*, then *-Roger Alan Wade*, then *-Josh Gable*
 - Home screen with **New Event** / **Load Event**
-- In-game menu: **New Event · Load Event · Members · Event Annals**
+- In-game menu: **New Event · Load Event · Members · Annals**
 - New Event: name the event, tick who's involved, edit or add default members
 - Load Event: pick an event to load, or delete one (with an "Are you sure?" pop-up)
-- Event Members: add, edit (name + photo) or remove members of the current event
+- Members (window titled "<event name> Members"): add, edit (name + photo) or remove members of the current event
 - Data lives in Firebase Firestore and syncs live between phones. Uploaded photos are shrunk to small
   thumbnails and stored in Firestore too, so the free Spark plan is enough (no Storage bucket needed).
 

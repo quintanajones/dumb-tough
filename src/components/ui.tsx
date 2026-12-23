@@ -56,7 +56,7 @@ export function Sheet({ visible, title, onClose, children, footer }: {
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={s.backdrop}>
         <View style={s.sheet}>
           <View style={s.header}>
-            <Text style={s.title}>{title}</Text>
+            <Text style={[s.title, { flexShrink: 1, marginRight: 12 }]} numberOfLines={1}>{title}</Text>
             <Pressable onPress={onClose} hitSlop={12} accessibilityLabel="Close">
               <Text style={s.close}>×</Text>
             </Pressable>

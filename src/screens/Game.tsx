@@ -34,7 +34,7 @@ export function Game({ eventId, onOpenEvent, onLeave }: {
         <MenuItem label="New Event" onPress={() => setModal('new')} />
         <MenuItem label="Load Event" onPress={() => setModal('load')} />
         <MenuItem label="Members" onPress={() => setModal('members')} />
-        <MenuItem label="Event Annals" onPress={() => setModal('annals')} />
+        <MenuItem label="Annals" onPress={() => setModal('annals')} />
       </View>
       <Text style={st.eventName} numberOfLines={1}>{event?.name ?? ''}</Text>
       {event === undefined ? <ActivityIndicator style={{ flex: 1 }} color={colors.accent} /> : <Compass members={members} />}
@@ -42,8 +42,8 @@ export function Game({ eventId, onOpenEvent, onLeave }: {
 
       <NewEventModal visible={modal === 'new'} onClose={() => setModal(null)} onCreated={open} />
       <LoadEventModal visible={modal === 'load'} onClose={() => setModal(null)} onLoad={open} currentEventId={eventId} onDeletedCurrent={() => setModal(null)} />
-      <EditMembersModal visible={modal === 'members'} eventId={eventId} members={members} onClose={() => setModal(null)} />
-      <AnnalsModal visible={modal === 'annals'} eventId={eventId} members={members} onClose={() => setModal(null)} />
+      <EditMembersModal visible={modal === 'members'} eventId={eventId} eventName={event?.name ?? ''} members={members} onClose={() => setModal(null)} />
+      <AnnalsModal visible={modal === 'annals'} eventId={eventId} eventName={event?.name ?? ''} members={members} onClose={() => setModal(null)} />
       <AdjustModal eventId={eventId} member={adjustingLive} onClose={() => setAdjusting(null)} />
     </View>
   );

@@ -6,8 +6,8 @@ import { MemberEditModal } from './MemberEditModal';
 import { MemberList } from './MemberList';
 import { Confirm, Sheet } from './ui';
 
-export function EditMembersModal({ visible, eventId, members, onClose }: {
-  visible: boolean; eventId: string; members: EventMember[]; onClose: () => void;
+export function EditMembersModal({ visible, eventId, eventName, members, onClose }: {
+  visible: boolean; eventId: string; eventName: string; members: EventMember[]; onClose: () => void;
 }) {
   const [editing, setEditing] = useState<{ member: Member | null } | null>(null);
   const [removing, setRemoving] = useState<Member | null>(null);
@@ -27,7 +27,7 @@ export function EditMembersModal({ visible, eventId, members, onClose }: {
   };
 
   return (
-    <Sheet visible={visible} title="Event Members" onClose={onClose}>
+    <Sheet visible={visible} title={`${eventName || 'Event'} Members`} onClose={onClose}>
       <MemberList
         members={members}
         onEdit={(m) => setEditing({ member: m })}
