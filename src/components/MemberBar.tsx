@@ -11,7 +11,7 @@ export function MemberBar({ members, onPick }: { members: EventMember[]; onPick:
       {members.map((m) => (
         <Pressable key={m.id} onPress={() => onPick(m)} style={({ pressed }) => [st.item, pressed && { opacity: 0.6 }]}>
           <Avatar photo={m.photo} size={56} border={colors.accent} />
-          <Text style={st.name} numberOfLines={1}>{m.name}</Text>
+          <Text style={st.name} numberOfLines={2}>{m.name}</Text>
           <Text style={st.score}>{m.x}, {m.y}</Text>
         </Pressable>
       ))}
@@ -24,6 +24,6 @@ const st = StyleSheet.create({
   bar: { flexGrow: 0, borderTopWidth: 1, borderTopColor: colors.line, backgroundColor: colors.panel },
   content: { paddingHorizontal: 10, paddingVertical: 10, gap: 12, alignItems: 'center' },
   item: { alignItems: 'center', width: 72 },
-  name: { color: colors.text, fontSize: 12, fontWeight: '700', marginTop: 4, maxWidth: 72 },
+  name: { color: colors.text, fontSize: 12, fontWeight: '700', marginTop: 4, maxWidth: 72, textAlign: 'center' },
   score: { color: colors.dim, fontSize: 11 },
 });

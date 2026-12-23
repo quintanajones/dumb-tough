@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Alert, Pressable, Text, TextInput, View } from 'react-native';
-import * as ImagePicker from 'expo-image-picker';
-import { newId, uploadPhotoIfLocal } from '../data';
+import { newId } from '../data';
+import { pickMemberPhoto } from '../photos';
 import { Member } from '../types';
 import { Avatar } from './Avatar';
 import { Btn, Sheet, colors, s } from './ui';
@@ -24,18 +24,23 @@ export function MemberEditModal({ visible, member, onSave, onClose }: {
     }
   }, [visible, member]);
 
+  const [picking, setPicking] = useState(false);
   const pick = async () => {
-    const res = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.5,
-    });
-    if (!res.canceled && res.assets[0]) setPhoto(res.assets[0].uri);
+    setPicking(true);
+    try {
+      const p = await pickMemberPhoto();
+      if (p) setPhoto(p);
+    } catch (e: any) {
+      Alert.alert('Could not use that photo', String(e?.message ?? e));
+    } finally {
+      setPicking(false);
+    }
   };
 
   const save = async () => {
     setBusy(true);
     try {
-      const uploaded = await uploadPhotoIfLocal(photo);
-      await onSave({ id: member?.id ?? newId(), name: name.trim(), photo: uploaded });
+      await onSave({ id: member?.id ?? newId(), name: name.trim(), photo });
       onClose();
     } catch (e: any) {
       Alert.alert('Could not save member', String(e?.message ?? e));
@@ -49,7 +54,7 @@ export function MemberEditModal({ visible, member, onSave, onClose }: {
       visible={visible}
       title={member ? 'Edit Member' : 'Add Member'}
       onClose={onClose}
-      footer={<Btn title="OK" onPress={save} busy={busy} disabled={!name.trim()} />}
+      footer={<Btn title="OK" onPress={save} busy={busy} disabled={!name.trim() || picking} />}
     >
       <View style={{ alignItems: 'center', gap: 10, marginBottom: 16 }}>
         <Pressable onPress={pick}>
@@ -59,7 +64,7 @@ export function MemberEditModal({ visible, member, onSave, onClose }: {
             </View>
           )}
         </Pressable>
-        <Btn title={photo ? 'Change Photo' : 'Choose Photo'} kind="plain" small onPress={pick} />
+        <Btn title={photo ? 'Change Photo' : 'Choose Photo'} kind="plain" small onPress={pick} busy={picking} />
       </View>
       <Text style={s.label}>Name</Text>
       <TextInput style={s.input} value={name} onChangeText={setName} placeholder="Name" placeholderTextColor={colors.dim} />

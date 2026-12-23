@@ -1,7 +1,7 @@
 export type Member = {
   id: string;
   name: string;
-  /** "default:<n>" for a bundled picture, otherwise a download URL (or local URI before upload). */
+  /** "default:<n>" for a bundled picture, otherwise a small JPEG data URI stored in Firestore. */
   photo: string;
 };
 

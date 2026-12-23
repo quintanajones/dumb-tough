@@ -2,8 +2,7 @@ import {
   addDoc, collection, deleteDoc, doc, getDoc, getDocs, onSnapshot, orderBy, query,
   setDoc, updateDoc, writeBatch,
 } from 'firebase/firestore';
-import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
-import { db, ensureSignedIn, storage } from './firebase';
+import { db, ensureSignedIn } from './firebase';
 import { DEFAULT_MEMBERS } from './defaultMembers';
 import { AnnalEntry, EventMember, GameEvent, LIMIT, Member } from './types';
 
@@ -35,18 +34,6 @@ export async function saveRosterMember(m: Member, order: number) {
 export async function deleteRosterMember(id: string) {
   await ensureSignedIn();
   await deleteDoc(doc(db, 'roster', id));
-}
-
-// ---------- Photos ----------
-
-/** Upload a locally picked photo to Storage and return its download URL. Leaves URLs/defaults alone. */
-export async function uploadPhotoIfLocal(photo: string): Promise<string> {
-  if (photo.startsWith('default:') || photo.startsWith('http')) return photo;
-  await ensureSignedIn();
-  const blob = await (await fetch(photo)).blob();
-  const r = ref(storage, `photos/${newId()}.jpg`);
-  await uploadBytes(r, blob, { contentType: 'image/jpeg' });
-  return getDownloadURL(r);
 }
 
 // ---------- Events ----------

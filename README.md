@@ -16,7 +16,8 @@ Every move lands in the **Event Annals**.
 - New Event: name the event, tick who's involved, edit or add default members
 - Load Event: pick an event to load, or delete one (with an "Are you sure?" pop-up)
 - Edit Members: add, edit (name + photo) or remove members of the current event
-- Data lives in Firebase (Firestore for events/annals, Storage for uploaded photos) and syncs live between phones
+- Data lives in Firebase Firestore and syncs live between phones. Uploaded photos are shrunk to small
+  thumbnails and stored in Firestore too, so the free Spark plan is enough (no Storage bucket needed).
 
 ## Setup
 
@@ -24,10 +25,11 @@ Every move lands in the **Event Annals**.
 2. **Firebase project.** In the [Firebase console](https://console.firebase.google.com):
    - Create a project and add a **Web app** (its config works for the Expo app).
    - **Authentication → Sign-in method:** enable **Anonymous**.
-   - Create a **Firestore Database** and enable **Storage**.
+   - Create a **Firestore Database**.
 3. **Config:** already set in `src/firebase.ts` (project `dumb-tough`). To use another project, `cp .env.example .env` and fill it in.
 4. **Rules:** deploy the included rules with the Firebase CLI:
-   `npx firebase-tools login`, then `npx firebase-tools use --add`, then `npx firebase-tools deploy --only firestore:rules,storage`
+   `npx firebase-tools login`, then `npx firebase-tools use --add`, then `npx firebase-tools deploy --only firestore:rules`
+   (or paste `firestore.rules` into the console's Firestore → Rules tab and click Publish)
 5. **Run:** `npx expo start`, then scan the QR code with **Expo Go** on your phone.
 
 To build an installable app, use EAS Build: `npx eas-cli@latest build -p android` (or `-p ios`).

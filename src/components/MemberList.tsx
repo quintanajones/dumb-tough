@@ -27,7 +27,7 @@ export function MemberList({ members, checked, onToggle, onEdit, onRemove, onAdd
               )}
               <Pressable style={st.who} onPress={() => (checked ? onToggle?.(m.id) : onEdit(m))}>
                 <Avatar photo={m.photo} size={40} />
-                <Text style={st.name} numberOfLines={1}>{m.name}</Text>
+                <Text style={st.name} numberOfLines={2}>{m.name}</Text>
               </Pressable>
               <Btn title="Edit" kind="plain" small onPress={() => onEdit(m)} />
               {onRemove && <Btn title="Remove" kind="danger" small onPress={() => onRemove(m)} />}
